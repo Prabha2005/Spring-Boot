@@ -1,0 +1,11 @@
+package com.cognizant.greet_service.controller;
+
+@RestController
+@RequestMapping("/greet")
+public class GreetController {
+
+    @GetMapping
+    public String greet() {
+        return "Hello from greet-service!";
+    }
+}

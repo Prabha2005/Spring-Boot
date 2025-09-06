@@ -1,0 +1,18 @@
+package com.microservices.oauth2_login_demo.config;
+
+@Configuration
+public class SecurityConfig {
+
+    @Autowired
+    private JwtTokenFilter jwtTokenFilter;
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .authorizeHttpRequests(auth -> auth
+                .anyRequest().authenticated()
+            )
+            .addFilterBefore(jwtTokenFilter, UsernamePasswordAuthenticationFilter.class);
+        return http.build();
+    }
+}

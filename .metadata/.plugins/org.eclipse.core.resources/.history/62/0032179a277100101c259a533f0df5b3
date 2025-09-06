@@ -1,0 +1,5 @@
+package com.cognizant.account_service.controller;
+
+public class AccountController {
+
+}

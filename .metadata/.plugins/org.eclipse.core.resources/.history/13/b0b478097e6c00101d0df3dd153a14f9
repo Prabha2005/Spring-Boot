@@ -1,0 +1,10 @@
+package com.microservices.oauth2_login_demo.controller;
+
+@RestController
+public class UserController {
+
+    @GetMapping("/user")
+    public Principal user(Principal principal) {
+        return principal;
+    }
+}

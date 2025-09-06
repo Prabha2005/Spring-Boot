@@ -1,0 +1,11 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: my-service
+          uri: lb://my-service
+          predicates:
+            - Path=/api/**

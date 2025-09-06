@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+         http://www.springframework.org/schema/beans
+         https://www.springframework.org/schema/beans/spring-beans.xsd
+         http://www.springframework.org/schema/util
+         https://www.springframework.org/schema/util/spring-util.xsd">
+
+    <!-- Department -->
+    <bean id="dept1" class="com.employee.EmployeeData.model.Department">
+    <property name="id" value="1"/>
+    <property name="name" value="Engineering"/>
+</bean>
+
+<bean id="dept2" class="com.employee.EmployeeData.model.Department">
+    <property name="id" value="2"/>
+    <property name="name" value="HR"/>
+</bean>
+
+<util:list id="departmentList">
+    <ref bean="dept1"/>
+    <ref bean="dept2"/>
+</util:list>
+
+<bean id="departmentDao" class="com.employee.EmployeeData.dao.DepartmentDao">
+    <constructor-arg ref="departmentList"/>
+</bean>
+
+
+    <!-- Employee -->
+    <bean id="emp1" class="com.employee.EmployeeData.model.Employee">
+        <property name="id" value="101"/>
+        <property name="name" value="Lakshmi"/>
+        <property name="department" ref="dept1"/>
+    </bean>
+
+    <!-- Define this list bean -->
+    <util:list id="employeeList">
+        <ref bean="emp1"/>
+    </util:list>
+
+    <!-- EmployeeDao uses this list -->
+    <bean id="employeeDao" class="com.employee.EmployeeData.dao.EmployeeDao">
+        <constructor-arg ref="employeeList"/>
+    </bean>
+</beans>

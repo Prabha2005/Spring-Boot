@@ -1,0 +1,5 @@
+package com.microservices.oauth2_login_demo.security;
+
+public class JwtTokenProvider {
+
+}

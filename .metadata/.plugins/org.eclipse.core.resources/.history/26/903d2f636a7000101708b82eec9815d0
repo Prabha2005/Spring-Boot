@@ -1,0 +1,5 @@
+package com.cognizant.loan_service.controller;
+
+public class LoanController {
+
+}

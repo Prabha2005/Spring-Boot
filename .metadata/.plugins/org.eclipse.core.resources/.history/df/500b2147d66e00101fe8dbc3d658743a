@@ -1,0 +1,11 @@
+spring.application.name=demo
+#spring.cloud.gateway.routes[0].id=example_route
+#spring.cloud.gateway.routes[0].uri=http://example.org
+#spring.cloud.gateway.routes[0].predicates[0]=Path=/example/**
+
+spring.main.web-application-type=reactive
+spring.cloud.gateway.routes[0].id=load_balanced_route
+spring.cloud.gateway.routes[0].uri=lb://example-service
+spring.cloud.gateway.routes[0].predicates[0]=Path=/loadbalanced/**
+server.port=8081
+spring.application.name=example-service
